@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>qNine</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            background: #f9f9f9;
+            padding: 20px;
+            margin: 0;
+            color: #333;
+        }
+
+        .quiz-container {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .card {
+            display: none;
+        }
+
+        .card.active {
+            display: block;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .option-btn {
+            padding: 10px;
+            border: 1px solid #ccc;
+            background: #fff;
+            cursor: pointer;
+            border-radius: 4px;
+            text-align: left;
+            font-size: 1em;
+        }
+
+        .option-btn:hover {
+            background: #e9ecef;
+        }
+
+        .correct {
+            background-color: #d4edda !important;
+            border-color: #c3e6cb !important;
+        }
+
+        .wrong {
+            background-color: #f8d7da !important;
+            border-color: #f5c6cb !important;
+        }
+
+        #result-screen {
+            display: none;
+            text-align: center;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        #progress-fill {
+            height: 100%;
+            background: #007bff;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .score-circle {
+            display: inline-block;
+            padding: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            border: 4px solid #007bff;
+            border-radius: 50%;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="quiz-container">
+        <div class="quiz-header">
+            <span id="q-count">Question 1/3</span>
+            <span id="timer">00:15</span>
+        </div>
+        <div class="progress-bar">
+            <div id="progress-fill"></div>
+        </div>
+
+        <div id="quiz-stack">
+        </div>
+
+        <div id="result-screen" class="card active">
+            <h2>Quiz Complete!</h2>
+            <div class="score-circle" id="final-score">0</div>
+            <p id="feedback-text">Not bad, but you can do better!</p>
+            <button class="option-btn" style="margin-top: 20px; width: 100%; text-align: center;"
+                onclick="location.reload()">Restart Quiz</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "Which celestial body is known as the 'Red Planet'?",
+                options: ["Venus", "Mars", "Jupiter", "Saturn"],
+                correct: 1
+            },
+            {
+                question: "What is the primary gas found in Earth's atmosphere?",
+                options: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Argon"],
+                correct: 2
+            },
+            {
+                question: "In 2026, which technology is leading the generative AI space?",
+                options: ["Quantum Logic", "Neural Transformers", "Edge Computing", "Optical Storage"],
+                correct: 1
+            }
+        ];
+
+        let currentIdx = 0;
+        let score = 0;
+        const stack = document.getElementById('quiz-stack');
+
+        function initQuiz() {
+            quizData.forEach((data, i) => {
+                const card = document.createElement('div');
+                card.className = `card ${i === 0 ? 'active' : ''}`;
+                card.innerHTML = `
+                <h2>${data.question}</h2>
+                <div class="options-grid">
+                    ${data.options.map((opt, j) => `
+                        <button class="option-btn" onclick="checkAnswer(${i}, ${j}, this)">${opt}</button>
+                    `).join('')}
+                </div>
+            `;
+                stack.appendChild(card);
+            });
+            updateProgress();
+        }
+
+        function checkAnswer(qIdx, choiceIdx, btn) {
+            const cards = document.querySelectorAll('.card');
+            const buttons = cards[qIdx].querySelectorAll('.option-btn');
+
+            // Disable other buttons
+            buttons.forEach(b => b.style.pointerEvents = 'none');
+
+            if (choiceIdx === quizData[qIdx].correct) {
+                btn.classList.add('correct');
+                score++;
+            } else {
+                btn.classList.add('wrong');
+                buttons[quizData[qIdx].correct].classList.add('correct');
+            }
+
+            setTimeout(() => {
+                cards[qIdx].classList.remove('active');
+                cards[qIdx].classList.add('exit');
+
+                currentIdx++;
+                if (currentIdx < quizData.length) {
+                    cards[currentIdx].classList.add('active');
+                    updateProgress();
+                } else {
+                    showResults();
+                }
+            }, 1200);
+        }
+
+        function updateProgress() {
+            const percent = ((currentIdx) / quizData.length) * 100;
+            document.getElementById('progress-fill').style.width = `${percent}%`;
+            document.getElementById('q-count').innerText = `Question ${currentIdx + 1}/${quizData.length}`;
+        }
+
+        function showResults() {
+            document.querySelector('.quiz-header').style.display = 'none';
+            document.querySelector('.progress-bar').style.display = 'none';
+            document.getElementById('result-screen').style.display = 'block';
+            document.getElementById('final-score').innerText = `${score}/${quizData.length}`;
+        }
+
+        initQuiz();
+    </script>
+
+</body>
+
+</html>

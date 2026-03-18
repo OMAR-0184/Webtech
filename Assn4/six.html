@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>qSix</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 400px;
+            margin: 0 auto;
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        form {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 4px;
+            background: #007bff;
+            color: white;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .error {
+            color: red;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Registration Form</h2>
+
+    <form onsubmit="return validateForm()">
+
+        Name: <br>
+        <input type="text" id="name">
+        <div class="error" id="nameError"></div><br>
+
+        Email: <br>
+        <input type="text" id="email">
+        <div class="error" id="emailError"></div><br>
+
+        Password: <br>
+        <input type="password" id="password">
+        <div class="error" id="passwordError"></div><br>
+
+        Confirm Password: <br>
+        <input type="password" id="confirmPassword">
+        <div class="error" id="confirmError"></div><br>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <script>
+        function validateForm() {
+            let isValid = true;
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const passwordRegex = /^(?=.*[A-Z])(?=.*\d).{6,}$/;
+
+            document.querySelectorAll(".error").forEach(e => e.textContent = "");
+
+            if (!name) {
+                document.getElementById("nameError").textContent = "Name is required";
+                isValid = false;
+            }
+
+            if (!emailRegex.test(email)) {
+                document.getElementById("emailError").textContent = "Invalid email format";
+                isValid = false;
+            }
+
+            if (!passwordRegex.test(password)) {
+                document.getElementById("passwordError").textContent =
+                    "Password must contain uppercase and number";
+                isValid = false;
+            }
+
+            if (password !== confirmPassword) {
+                document.getElementById("confirmError").textContent =
+                    "Passwords do not match";
+                isValid = false;
+            }
+
+            return isValid;
+        }
+    </script>
+
+</body>
+
+</html>

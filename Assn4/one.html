@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>qOne</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        input,
+        button {
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 5px;
+        }
+
+        li button {
+            padding: 4px 8px;
+            margin-left: 10px;
+            background: #dc3545;
+            font-size: 0.8em;
+        }
+
+        li button:hover {
+            background: #c82333;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Student List Manager</h2>
+
+    <input type="text" id="studentName" placeholder="Enter student name">
+    <button onclick="addStudent()">Add Student</button>
+
+    <h3>Total Students: <span id="total">0</span></h3>
+
+    <ul id="studentList"></ul>
+
+    <script>
+        const studentList = document.getElementById("studentList");
+        const total = document.getElementById("total");
+
+        function updateTotal() {
+            total.textContent = studentList.children.length;
+        }
+
+        function addStudent() {
+            const name = document.getElementById("studentName").value.trim();
+            if (!name) return;
+
+            const li = document.createElement("li");
+            li.textContent = name;
+
+            const removeBtn = document.createElement("button");
+            removeBtn.textContent = "Remove";
+            removeBtn.onclick = function () {
+                studentList.removeChild(li);
+                updateTotal();
+            };
+
+            li.appendChild(removeBtn);
+            studentList.appendChild(li);
+
+            document.getElementById("studentName").value = "";
+            updateTotal();
+        }
+    </script>
+
+</body>
+
+</html>

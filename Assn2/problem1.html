@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>qOne</title>
+</head>
+
+<body>
+
+    <div>
+        <h2>1. Check Even or Odd</h2>
+        <input type="number" id="numInput" placeholder="Enter a number">
+        <button onclick="checkEvenOdd()">Check</button>
+        <p id="result"></p>
+    </div>
+
+    <script>
+        function checkEvenOdd() {
+            const num = document.getElementById("numInput").value;
+            if (num === "") {
+                document.getElementById("result").innerHTML = "Please enter a valid number.";
+                return;
+            }
+
+            const value = parseInt(num);
+            if (value % 2 === 0) {
+                document.getElementById("result").innerHTML = value + " is an Even number.";
+            } else {
+                document.getElementById("result").innerHTML = value + " is an Odd number.";
+            }
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>qSeven</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+
+        .header {
+            background: linear-gradient(to right, #4CAF50, #8BC34A);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+        }
+
+
+        .nav {
+            background-color: #333;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .nav a:hover {
+            color: yellow;
+        }
+
+        .content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-box {
+            background-color: white;
+            border: 1px solid #ccc;
+            padding: 20px;
+            width: 300px;
+            display: inline-block;
+            margin: 15px;
+
+
+            border-radius: 10px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+
+            transition: transform 0.4s;
+        }
+
+        .product-box:hover {
+            transform: scale(1.05) translateY(-5px);
+        }
+
+        @media (max-width: 600px) {
+            .product-box {
+                width: 90%;
+            }
+        }
+
+        .footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>Procrastinators Anonymous Club</h1>
+        <p>Empowering students to build the future... eventually.</p>
+    </div>
+
+    <div class="nav">
+        <a href="#home">Home (Later)</a>
+        <a href="#events">Events (TBD)</a>
+        <a href="#members">Sleeping Members</a>
+        <a href="#join">Join Us (Tomorrow)</a>
+    </div>
+
+    <div class="content">
+        <h2>Upcoming Inactivities</h2>
+
+        <div class="product-box">
+            <h3>Nap-a-thon 2026</h3>
+            <p>A 48-hour sleeping marathon to ignore real-world problems.</p>
+            <p><b>Pajamas Required!</b></p>
+            <button onclick="alert('You registered! We will email you next year.')">Snooze</button>
+        </div>
+
+        <div class="product-box">
+            <h3>"I'll Do It Later" Workshop</h3>
+            <p>Learn the advanced art of staring at a blank screen.</p>
+            <p><b>Infinite Seats!</b></p>
+            <button onclick="alert('You signed up! Feel free to skip it.')">Sign Up (Maybe)</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2026 Procrastinators Anonymous. Built tomorrow.</p>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>qTwelve</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f9f9f9;
+            display: flex;
+            justify-content: center;
+            padding: 50px;
+            color: #333;
+            margin: 0;
+        }
+
+        .composer {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            resize: vertical;
+        }
+
+        .counter-container {
+            text-align: right;
+            margin-top: 5px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .warning {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .danger {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="composer">
+        <label for="message">Your Message</label>
+        <textarea id="message" placeholder="Type something interesting..."></textarea>
+
+        <div class="counter-container">
+            <span id="counter">200</span>&nbsp;characters remaining
+        </div>
+    </div>
+
+    <script>
+        const textarea = document.getElementById('message');
+        const counter = document.getElementById('counter');
+        const MAX_CHARS = 200;
+
+        textarea.addEventListener('input', () => {
+            const remaining = MAX_CHARS - textarea.value.length;
+
+            // 1. Enforce the limit manually (backup for copy-paste)
+            if (remaining <= 0) {
+                textarea.value = textarea.value.substring(0, MAX_CHARS);
+                counter.innerText = 0;
+            } else {
+                counter.innerText = remaining;
+            }
+
+            // 2. Visual Feedback
+            if (remaining <= 0) {
+                counter.parentElement.className = 'counter-container danger';
+            } else if (remaining <= 20) {
+                counter.parentElement.className = 'counter-container warning';
+            } else {
+                counter.parentElement.className = 'counter-container';
+            }
+        });
+
+        // 3. Prevent typing once limit is reached
+        textarea.addEventListener('keydown', (e) => {
+            if (textarea.value.length >= MAX_CHARS &&
+                e.key !== 'Backspace' &&
+                e.key !== 'Delete' &&
+                !e.ctrlKey && !e.metaKey) {
+                e.preventDefault();
+            }
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>qThree</title>
+</head>
+<body>
+
+<h2>Simple Calculator</h2>
+
+<input type="number" id="num1">
+<select id="operator">
+    <option value="+">+</option>
+    <option value="-">-</option>
+    <option value="*">×</option>
+    <option value="/">÷</option>
+</select>
+<input type="number" id="num2">
+<button onclick="calculate()">Calculate</button>
+
+<h3>Result: <span id="result"></span></h3>
+
+<h3>Last 5 Calculations</h3>
+<ul id="history"></ul>
+
+<script>
+    const historyArr = [];
+
+    function calculate() {
+        const n1 = parseFloat(document.getElementById("num1").value);
+        const n2 = parseFloat(document.getElementById("num2").value);
+        const op = document.getElementById("operator").value;
+        let result;
+
+        if (op === "+") result = n1 + n2;
+        if (op === "-") result = n1 - n2;
+        if (op === "*") result = n1 * n2;
+        if (op === "/") result = n2 !== 0 ? n1 / n2 : "Error";
+
+        document.getElementById("result").textContent = result;
+
+        const expression = `${n1} ${op} ${n2} = ${result}`;
+        historyArr.unshift(expression);
+
+        if (historyArr.length > 5) historyArr.pop();
+
+        updateHistory();
+    }
+
+    function updateHistory() {
+        const historyList = document.getElementById("history");
+        historyList.innerHTML = "";
+
+        historyArr.forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            historyList.appendChild(li);
+        });
+    }
+</script>
+
+</body>
+</html>

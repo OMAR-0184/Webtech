@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>qTen</title>
+</head>
+
+<body>
+
+    <div>
+        <h2>10. Toggle Text and Color</h2>
+        <p id="toggleElement" style="color: black;">This is the FIRST text, written in black color.</p>
+        <button onclick="toggleTextAndColor()">Toggle Me</button>
+    </div>
+
+    <script>
+        let isFirstState = true;
+
+        function toggleTextAndColor() {
+            const p = document.getElementById("toggleElement");
+
+            if (isFirstState) {
+                p.innerHTML = "This is the SECOND text, written in red color!";
+                p.style.color = "red";
+                isFirstState = false;
+            } else {
+                p.innerHTML = "This is the FIRST text, written in black color.";
+                p.style.color = "black";
+                isFirstState = true;
+            }
+        }
+    </script>
+
+</body>
+
+</html>

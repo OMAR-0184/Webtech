@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>qEight</title>
+</head>
+
+<body>
+
+    <div>
+        <h2>8. Validate Empty Input</h2>
+        <input type="text" id="userInput" placeholder="Type something here...">
+        <button onclick="validateInput()">Submit</button>
+        <p id="warningMessage" style="color: red;"></p>
+    </div>
+
+    <script>
+        function validateInput() {
+            const inputVal = document.getElementById("userInput").value;
+            const warning = document.getElementById("warningMessage");
+
+            if (inputVal.trim() === "") {
+                warning.innerHTML = "Warning: The input field cannot be left empty!";
+            } else {
+                warning.innerHTML = "Success! You entered: " + inputVal;
+                warning.style.color = "green";
+            }
+        }
+    </script>
+
+</body>
+
+</html>

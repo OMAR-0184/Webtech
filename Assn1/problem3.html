@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>qThree</title>
+</head>
+
+<body>
+
+    <div>
+        <h2>3. Add Two Numbers</h2>
+        <div>
+            <input type="number" id="num1" placeholder="First Number">
+            <input type="number" id="num2" placeholder="Second Number">
+        </div>
+        <button onclick="addNumbers()">Add Numbers</button>
+        <p id="sumResult"></p>
+    </div>
+
+    <script>
+        function addNumbers() {
+            let n1 = parseFloat(document.getElementById("num1").value) || 0;
+            let n2 = parseFloat(document.getElementById("num2").value) || 0;
+            let sum = n1 + n2;
+
+            document.getElementById("sumResult").innerHTML = "Result: " + sum;
+        }
+    </script>
+
+</body>
+
+</html>

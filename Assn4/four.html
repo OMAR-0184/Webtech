@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>qFour</title>
+</head>
+<body>
+
+<h2>Live Search</h2>
+
+<input type="text" id="search" placeholder="Search..." onkeyup="filterItems()">
+
+<ul id="itemList"></ul>
+
+<script>
+    const items = ["Apple", "Banana", "Mango", "Orange", "Grapes",
+                   "Pineapple", "Watermelon", "Strawberry", "Kiwi", "Peach"];
+
+    const itemList = document.getElementById("itemList");
+
+    items.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        itemList.appendChild(li);
+    });
+
+    function filterItems() {
+        const searchValue = document.getElementById("search").value.toLowerCase();
+        const filtered = items.filter(item =>
+            item.toLowerCase().includes(searchValue)
+        );
+
+        const listItems = itemList.getElementsByTagName("li");
+
+        for (let i = 0; i < listItems.length; i++) {
+            if (filtered.includes(listItems[i].textContent)) {
+                listItems[i].style.display = "list-item";
+            } else {
+                listItems[i].style.display = "none";
+            }
+        }
+    }
+</script>
+
+</body>
+</html>

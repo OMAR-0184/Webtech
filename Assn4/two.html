@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>qTwo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        .container {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        input,
+        button {
+            padding: 8px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #218838;
+        }
+
+        #otpDisplay {
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>OTP Generator & Validator</h2>
+
+        <button onclick="generateOTP()">Generate OTP</button>
+        <p>Your OTP: <span id="otpDisplay"></span></p>
+
+        <input type="text" id="userOtp" placeholder="Enter OTP">
+        <button onclick="verifyOTP()">Verify</button>
+
+        <p id="result"></p>
+    </div>
+    <script>
+        let generatedOTP = "";
+
+        function generateOTP() {
+            generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
+            document.getElementById("otpDisplay").textContent = generatedOTP;
+            document.getElementById("result").textContent = "";
+        }
+
+        function verifyOTP() {
+            const userInput = document.getElementById("userOtp").value;
+            const result = document.getElementById("result");
+
+            if (userInput === generatedOTP) {
+                result.textContent = "Valid OTP";
+                result.style.color = "green";
+            } else {
+                result.textContent = "Invalid OTP";
+                result.style.color = "red";
+            }
+        }
+    </script>
+
+</body>
+
+</html>

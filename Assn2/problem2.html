@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>qTwo</title>
+</head>
+
+<body>
+
+    <div>
+        <h2>2. Calculate Square and Cube</h2>
+        <input type="number" id="numInput" placeholder="Enter a number">
+        <button onclick="calculate()">Calculate</button>
+        <p id="resultSquare"></p>
+        <p id="resultCube"></p>
+    </div>
+
+    <script>
+        function calculate() {
+            const num = document.getElementById("numInput").value;
+            if (num === "") {
+                document.getElementById("resultSquare").innerHTML = "Please enter a number.";
+                document.getElementById("resultCube").innerHTML = "";
+                return;
+            }
+
+            const value = parseFloat(num);
+            const square = value * value;
+            const cube = value * value * value;
+
+            document.getElementById("resultSquare").innerHTML = "Square of " + value + " is: " + square;
+            document.getElementById("resultCube").innerHTML = "Cube of " + value + " is: " + cube;
+        }
+    </script>
+
+</body>
+
+</html>

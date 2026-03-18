@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>qSix</title>
+    <style>
+        /* Global CSS using different font styles */
+        body {
+            font-family: Arial, sans-serif;
+
+            /* Control image repetition */
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50"><circle cx="25" cy="25" r="20" fill="gray"/></svg>');
+            background-repeat: no-repeat;
+            background-position: top right;
+        }
+
+        h1 {
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+            color: darkblue;
+        }
+
+        p {
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        /* Define styles for links with customized cursors */
+        a:link {
+            color: blue;
+            text-decoration: none;
+            cursor: w-resize;
+        }
+
+        a:visited {
+            color: purple;
+            text-decoration: none;
+            cursor: help;
+        }
+
+        a:hover {
+            color: red;
+            text-decoration: underline;
+            cursor: crosshair;
+        }
+
+        a:active {
+            color: orange;
+            text-decoration: underline;
+            cursor: wait;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Welcome to the CSS Styling Page</h1>
+    <p>Notice the background image in the top right corner that does not repeat.</p>
+    <p>Also, notice the different Font Styles used for the heading and paragraphs.</p>
+
+    <h3>Test Links Below:</h3>
+    <ul>
+        <li><a href="#dummy1">This is a link (Hover to see crosshair cursor)</a></li>
+        <li><a href="#dummy2">This is another link</a></li>
+        <li><a href="https://www.google.com" target="_blank">External Link (May show visited state with help cursor)</a>
+        </li>
+    </ul>
+</body>
+
+</html>
